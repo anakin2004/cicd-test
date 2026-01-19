@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   deploy:
+    environment: aks-conn
     runs-on: ubuntu-latest  # или твоя self-hosted runner
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +27,7 @@ jobs:
         with:
           resource-group: ventsi-test
           cluster-name: nginx-test
-          use-kubelogin: true
+          use-kubelogin: false
 
       - name: Try connection to aks
         run: |
